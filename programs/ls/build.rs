@@ -9,11 +9,9 @@ fn main() {
     let bin_name = env::var("CARGO_BIN_NAME").unwrap_or("ls".into());
 
     let bin_dir = out_dir_path
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .parent()
+        .ancestors()
+        .find(|dir| dir.ends_with("build"))
+        .and_then(Path::parent)
         .unwrap();
 
     if !Command::new("ln")
@@ -26,6 +24,6 @@ fn main() {
         .unwrap()
         .success()
     {
-        panic!("could not generate symlink a.out to bin {}", &bin_name);
+        panic!("could not generate symlink a.out to bin {}", bin_name);
     }
 }
