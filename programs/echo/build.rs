@@ -5,8 +5,7 @@ fn main() {
     let out_dir = env::var("OUT_DIR").unwrap();
     let out_dir_path = Path::new(&out_dir);
 
-    // TODO parse package/bin name from Cargo.toml
-    let bin_name = env::var("CARGO_BIN_NAME").unwrap_or("ls".into());
+    let bin_name = env::var("CARGO_BIN_NAME").unwrap_or(env!("CARGO_PKG_NAME").into());
 
     let bin_dir = out_dir_path
         .ancestors()
